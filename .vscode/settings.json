@@ -1,0 +1,13 @@
+{
+  "files.associations": {
+    "style.scss": "jekyll"
+  },
+  "scss.validate": false,
+  "[scss]": {
+    "editor.suggest.insertMode": "replace"
+  },
+  "emmet.includeLanguages": {
+    "jekyll": "html"
+  },
+  "liquid.format.enable": true
+}

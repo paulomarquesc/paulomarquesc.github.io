@@ -2,7 +2,9 @@
 ---
 
 //
-// IMPORTS
+// IMPORTS - Keeping @import for compatibility, warnings will be addressed in Jekyll config
+// Note: VS Code may show linting errors, but this file works correctly with Jekyll
+// The front matter above tells Jekyll to process this as a Sass file
 //
 @import "reset";
 @import "variables";

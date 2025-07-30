@@ -57,9 +57,9 @@ baseurl: ""
 permalink: /:title/
 
 # The release of Jekyll Now that you're using
-version: v1.2.0
+version: v4.3.3
 
-# Jekyll 3 now only supports Kramdown for Markdown
+# Jekyll 4 supports Kramdown for Markdown
 markdown: kramdown
 highlighter: rouge
 
@@ -67,13 +67,18 @@ kramdown:
   input: GFM
   syntax_highlighter: rouge
   hard_wrap: false
-  extensions:  ["no_intra_emphasis", "fenced_code_blocks", "autolink", "strikethrough", "superscript"]
   syntax_highlighter_opts:
     css_class: 'highlight'
+    block:
+      line_numbers: false
 
 # Set the Sass partials directory, as we're using @imports
-#sass:
-#  style: :expanded # You might prefer to minify using :compressed
+sass:
+  style: expanded
+  sass_dir: _sass
+  quiet_deps: true
+  silence_deprecations:
+    - import
 
 # Use the following plug-ins
 plugins:
@@ -81,6 +86,7 @@ plugins:
   - jekyll-feed # Create an Atom feed using the official Jekyll feed gem
   - jekyll-gist
   - jekyll-compose
+  - jekyll-seo-tag # Add SEO tags for better search engine optimization
 
 # Exclude these files from your production _site
 exclude:
@@ -100,6 +106,7 @@ gist:
 whitelist:
   - jekyll-sitemap
   - jekyll-compose
+  - jekyll-seo-tag
 
 jekyll_compose:
     auto_open: true

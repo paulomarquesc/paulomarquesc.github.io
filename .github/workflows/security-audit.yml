@@ -1,0 +1,65 @@
+name: Security and Dependency Updates
+
+on:
+  schedule:
+    # Run every Monday at 9 AM UTC
+    - cron: '0 9 * * 1'
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+  workflow_dispatch: # Allow manual triggering
+
+jobs:
+  security-audit:
+    runs-on: ubuntu-latest
+    name: Security Audit
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: '3.2'
+        bundler-cache: true
+
+    - name: Install dependencies
+      run: |
+        gem install bundler-audit
+        bundle install
+
+    - name: Run security audit
+      run: |
+        bundle-audit check --update
+        bundle audit
+
+    - name: Check for outdated gems
+      run: bundle outdated
+
+  build-and-test:
+    runs-on: ubuntu-latest
+    name: Build and Test Site
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: '3.2'
+        bundler-cache: true
+
+    - name: Install dependencies
+      run: bundle install
+
+    - name: Build site
+      run: bundle exec jekyll build
+
+    - name: Test site
+      run: |
+        # Basic tests to ensure site builds without errors
+        test -d _site
+        test -f _site/index.html
